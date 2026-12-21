@@ -1,33 +1,48 @@
 
 import requests
 
-API_KEY = "YOUR_API_KEY"
-
 def get_weather(city):
-    url = f"https://api.openweathermap.org/data/2.5/weather?q={city}&appid={API_KEY}&units=metric"
-
     try:
-        response = requests.get(url)
-        data = response.json()
+        # Get city coordinates
+        geo_url = "https://geocoding-api.open-meteo.com/v1/search"
+        geo_response = requests.get(
+            geo_url,
+            params={"name": city, "count": 1}
+        )
+        geo_data = geo_response.json()
 
-        if response.status_code == 200:
-            temperature = data["main"]["temp"]
-            humidity = data["main"]["humidity"]
-            condition = data["weather"][0]["description"]
+        if "results" not in geo_data:
+            print("City not found!")
+            return
 
-            print("\n----- WEATHER INFORMATION -----")
-            print("City:", city)
-            print("Temperature:", temperature, "°C")
-            print("Humidity:", humidity, "%")
-            print("Weather Condition:", condition)
+        location = geo_data["results"][0]
+        latitude = location["latitude"]
+        longitude = location["longitude"]
+        city_name = location["name"]
 
-        else:
-            print("City not found or API error.")
+        # Get weather information
+        weather_url = "https://api.open-meteo.com/v1/forecast"
+        weather_response = requests.get(
+            weather_url,
+            params={
+                "latitude": latitude,
+                "longitude": longitude,
+                "current": "temperature_2m,relative_humidity_2m,weather_code"
+            }
+        )
+
+        weather_data = weather_response.json()
+        current = weather_data["current"]
+
+        print("\n--- WEATHER INFORMATION ---")
+        print("City:", city_name)
+        print("Temperature:", current["temperature_2m"], "°C")
+        print("Humidity:", current["relative_humidity_2m"], "%")
+        print("Weather Code:", current["weather_code"])
 
     except requests.exceptions.RequestException:
-        print("Unable to connect. Check your internet connection.")
+        print("Connection error. Please try again.")
 
 
 city = input("Enter city name: ")
 get_weather(city)
-
