@@ -1,6 +1,6 @@
 
 import requests
-
+from weather_utils import get_weather_description
 def get_weather(city):
     try:
         # Get city coordinates
@@ -38,7 +38,8 @@ def get_weather(city):
         print("City:", city_name)
         print("Temperature:", current["temperature_2m"], "°C")
         print("Humidity:", current["relative_humidity_2m"], "%")
-        print("Weather Code:", current["weather_code"])
+        description = get_weather_description(current["weather_code"])
+        print("Weather Condition:", description)
 
     except requests.exceptions.RequestException:
         print("Connection error. Please try again.")
