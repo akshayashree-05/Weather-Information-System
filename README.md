@@ -1,24 +1,22 @@
 # Weather Information System
 
 ## About
-A Python-based application that provides weather information based on a city name.
+A Python-based application that provides current weather information using the Open-Meteo API.
 
 ## Features
-- Enter a city name.
-- Fetch weather information.
-- Display temperature.
-- Display humidity.
-- Show weather conditions.
+- Search weather by city name.
+- Display temperature in Celsius.
+- Display relative humidity.
+- Show weather codes.
+- No API key required.
 
 ## Technologies Used
 - Python
 - Requests Library
-- Weather API
+- Open-Meteo API
 - JSON
 
 ## Installation
-Install the required library:
-
 ```bash
 pip install -r requirements.txt
 ```
@@ -29,4 +27,4 @@ python weather.py
 ```
 
 ## Project Status
-Under Development.
+Completed – Basic Version.
